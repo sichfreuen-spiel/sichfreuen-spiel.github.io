@@ -57,7 +57,7 @@ h1{
 
 <div id="score">得点：0</div>
 
-<div id="timer">残り：135秒</div>
+<div id="timer">残り：40秒</div>
 
 <div id="message"></div>
 
@@ -70,7 +70,7 @@ h1{
 <script>
 
 let score = 0;
-let timeLeft = 135;
+let timeLeft = 40;
 let gameOver = false;
 
 const scoreText = document.getElementById("score");
@@ -149,13 +149,13 @@ function spawnButterfly(){
 
     },50);
 
-    // 15秒で消える
+    // 5秒で消える
     setTimeout(function(){
 
         butterfly.style.display = "none";
         clearInterval(move);
 
-    },15000);
+    },5000);
 
     butterfly.onclick = function(){
 
@@ -196,7 +196,7 @@ function spawnButterfly(){
 
 }
 
-// 30秒ごと
+// 10秒ごと
 setInterval(function(){
 
     if(!gameOver){
@@ -205,7 +205,7 @@ setInterval(function(){
 
     }
 
-},30000);
+},10000);
 
 </script>
 
