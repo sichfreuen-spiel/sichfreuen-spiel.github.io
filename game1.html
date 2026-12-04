@@ -105,17 +105,22 @@ cat.addEventListener("click", function(){
     score++;
 
     scoreText.textContent = "得点：" + score;
+    
+cat.textContent = "😸";
+messageText.textContent = "😸 にゃ～！";
 
-    cat.textContent = "😸";
-    messageText.textContent = "にゃ～♪";
+setTimeout(function(){
 
-    setTimeout(function(){
+    cat.textContent = "🐱";
 
-        cat.textContent = "🐱";
-        messageText.textContent = "";
+},1000);
 
-    },1000);
+setTimeout(function(){
 
+    messageText.textContent = "";
+
+},1500);
+   
 });
 
 
