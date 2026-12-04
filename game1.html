@@ -2,16 +2,212 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<title>game1</title>
+<title>猫を愛でるゲーム</title>
+
+<style>
+
+body{
+    background:#B7F5E7;
+    text-align:center;
+    font-family:sans-serif;
+    overflow:hidden;
+}
+
+h1{
+    margin-top:20px;
+}
+
+#score{
+    font-size:30px;
+    margin:10px;
+}
+
+#timer{
+    font-size:24px;
+    margin-bottom:20px;
+}
+
+#cat{
+    font-size:180px;
+    cursor:pointer;
+    user-select:none;
+    margin-top:40px;
+}
+
+#message{
+    height:40px;
+    font-size:28px;
+}
+
+#butterfly{
+    position:absolute;
+    font-size:60px;
+    top:100px;
+    left:-100px;
+    display:none;
+    cursor:pointer;
+}
+
+</style>
 </head>
 
 <body>
 
-<h1>game1</h1>
+<h1>🐱 猫を愛でるゲーム 🐱</h1>
 
-<p>ゲーム制作中です。</p>
+<div id="score">得点：0</div>
 
-<a href="index.html">←ホームへ戻る</a>
+<div id="timer">残り：135秒</div>
+
+<div id="message"></div>
+
+<div id="cat">🐱</div>
+
+<div id="butterfly">🦋</div>
+
+<a href="index.html">🏠 ホームへ戻る</a>
+
+<script>
+
+let score = 0;
+let timeLeft = 135;
+let gameOver = false;
+
+const scoreText = document.getElementById("score");
+const timerText = document.getElementById("timer");
+const messageText = document.getElementById("message");
+const cat = document.getElementById("cat");
+const butterfly = document.getElementById("butterfly");
+
+// 猫をなでる
+cat.addEventListener("click", function(){
+
+    if(gameOver) return;
+
+    score += 1;
+
+    scoreText.textContent = "得点：" + score;
+
+    messageText.textContent = "😸 にゃ～♪";
+
+    setTimeout(()=>{
+        messageText.textContent = "";
+    },1000);
+
+});
+
+// ゲーム終了
+function endGame(){
+
+    gameOver = true;
+
+    alert("ゲーム終了！\n得点：" + score);
+
+}
+
+// タイマー
+setInterval(function(){
+
+    if(gameOver) return;
+
+    timeLeft--;
+
+    timerText.textContent = "残り：" + timeLeft + "秒";
+
+    if(timeLeft <= 0){
+
+        endGame();
+
+    }
+
+},1000);
+
+// ちょうちょ出現
+function spawnButterfly(){
+
+    if(gameOver) return;
+
+    butterfly.style.display = "block";
+    butterfly.style.left = "-100px";
+
+    const startTime = Date.now();
+
+    let position = -100;
+
+    const move = setInterval(function(){
+
+        position += 8;
+
+        butterfly.style.left = position + "px";
+
+        if(position > window.innerWidth){
+
+            clearInterval(move);
+            butterfly.style.display = "none";
+
+        }
+
+    },50);
+
+    // 15秒で消える
+    setTimeout(function(){
+
+        butterfly.style.display = "none";
+        clearInterval(move);
+
+    },15000);
+
+    butterfly.onclick = function(){
+
+        const elapsed =
+        (Date.now() - startTime) / 1000;
+
+        if(elapsed <= 5){
+
+            score += 5;
+
+        }else{
+
+            score += 3;
+
+        }
+
+        scoreText.textContent =
+        "得点：" + score;
+
+        cat.textContent = "🐱⬆";
+
+        messageText.textContent =
+        "ジャンプしてキャッチ！";
+
+        setTimeout(function(){
+
+            cat.textContent = "🐱";
+
+            messageText.textContent = "";
+
+        },1000);
+
+        butterfly.style.display = "none";
+
+        clearInterval(move);
+
+    };
+
+}
+
+// 30秒ごと
+setInterval(function(){
+
+    if(!gameOver){
+
+        spawnButterfly();
+
+    }
+
+},30000);
+
+</script>
 
 </body>
 </html>
