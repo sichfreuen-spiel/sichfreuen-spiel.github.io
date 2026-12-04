@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
-
 <head>
 <meta charset="UTF-8">
-
 <title>猫を愛でるゲーム</title>
 
 <style>
@@ -26,7 +24,19 @@ h1{
 
 #timer{
     font-size:24px;
-    margin-bottom:20px;
+    margin-bottom:10px;
+}
+
+#message{
+    height:40px;
+    font-size:28px;
+}
+
+#pointEffect{
+    height:40px;
+    font-size:36px;
+    color:red;
+    font-weight:bold;
 }
 
 #cat{
@@ -34,11 +44,6 @@ h1{
     cursor:pointer;
     user-select:none;
     margin-top:40px;
-}
-
-#message{
-    height:40px;
-    font-size:28px;
 }
 
 #butterfly{
@@ -63,7 +68,6 @@ h1{
 }
 
 </style>
-
 </head>
 
 <body>
@@ -76,9 +80,13 @@ h1{
 
 <div id="message"></div>
 
+<div id="pointEffect"></div>
+
 <div id="cat">🐱</div>
 
 <div id="butterfly">🦋</div>
+
+<br>
 
 <a class="home-button" href="index.html">
 🏠 ホームへ戻る
@@ -94,36 +102,41 @@ let butterflyCount = 0;
 const scoreText = document.getElementById("score");
 const timerText = document.getElementById("timer");
 const messageText = document.getElementById("message");
+const pointEffect = document.getElementById("pointEffect");
 const cat = document.getElementById("cat");
 const butterfly = document.getElementById("butterfly");
 
 
+// 猫をなでる
 cat.addEventListener("click", function(){
 
     if(gameOver) return;
 
-    score++;
+    score += 1;
 
     scoreText.textContent = "得点：" + score;
-    
-cat.textContent = "😸";
-messageText.textContent = "😸 にゃ～！";
 
-setTimeout(function(){
+    cat.textContent = "😸";
+    messageText.textContent = "😸 にゃ～！";
 
-    cat.textContent = "🐱";
+    pointEffect.textContent = "+1";
 
-},1000);
+    setTimeout(function(){
+        cat.textContent = "🐱";
+    },1000);
 
-setTimeout(function(){
+    setTimeout(function(){
+        messageText.textContent = "";
+    },1500);
 
-    messageText.textContent = "";
+    setTimeout(function(){
+        pointEffect.textContent = "";
+    },800);
 
-},1500);
-   
 });
 
 
+// ゲーム終了
 function endGame(){
 
     gameOver = true;
@@ -131,7 +144,7 @@ function endGame(){
     butterfly.style.display = "none";
 
     alert(
-        "ゲーム終了！\n\n得点：" +
+        "🎉 ゲーム終了！\n\n得点：" +
         score +
         "点"
     );
@@ -139,6 +152,7 @@ function endGame(){
 }
 
 
+// タイマー
 setInterval(function(){
 
     if(gameOver) return;
@@ -157,6 +171,8 @@ setInterval(function(){
 },1000);
 
 
+
+// ちょうちょ出現
 function spawnButterfly(){
 
     if(gameOver) return;
@@ -206,6 +222,7 @@ function spawnButterfly(){
     },50);
 
 
+    // 5秒で消える
     setTimeout(function(){
 
         butterfly.style.display =
@@ -216,34 +233,47 @@ function spawnButterfly(){
     },5000);
 
 
+    // ちょうちょをクリック
     butterfly.onclick = function(){
 
         const elapsed =
             (Date.now() - startTime) / 1000;
 
+        let bonus;
+
         if(elapsed <= 5){
 
-            score += 5;
+            bonus = 5;
 
         }else{
 
-            score += 3;
+            bonus = 3;
 
         }
+
+        score += bonus;
 
         scoreText.textContent =
             "得点：" + score;
 
+        pointEffect.textContent =
+            "+" + bonus;
+
         cat.textContent = "🐈";
 
         messageText.textContent =
-            "ジャンプ！";
+            "🐈 ジャンプ！";
 
         setTimeout(function(){
 
             cat.textContent = "🐱";
-
             messageText.textContent = "";
+
+        },1000);
+
+        setTimeout(function(){
+
+            pointEffect.textContent = "";
 
         },1000);
 
@@ -257,6 +287,7 @@ function spawnButterfly(){
 }
 
 
+// 10秒ごとに出現
 setInterval(function(){
 
     if(!gameOver){
@@ -270,5 +301,4 @@ setInterval(function(){
 </script>
 
 </body>
-
 </html>
