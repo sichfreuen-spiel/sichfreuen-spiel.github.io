@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html lang="ja">
+
 <head>
 <meta charset="UTF-8">
+
 <title>猫を愛でるゲーム</title>
 
 <style>
@@ -46,9 +48,22 @@ h1{
     left:-100px;
     display:none;
     cursor:pointer;
+    padding:20px;
+}
+
+.home-button{
+    display:inline-block;
+    margin-top:30px;
+    padding:12px 20px;
+    background:white;
+    border-radius:15px;
+    text-decoration:none;
+    color:black;
+    font-weight:bold;
 }
 
 </style>
+
 </head>
 
 <body>
@@ -65,13 +80,16 @@ h1{
 
 <div id="butterfly">🦋</div>
 
-<a href="index.html">🏠 ホームへ戻る</a>
+<a class="home-button" href="index.html">
+🏠 ホームへ戻る
+</a>
 
 <script>
 
 let score = 0;
 let timeLeft = 40;
 let gameOver = false;
+let butterflyCount = 0;
 
 const scoreText = document.getElementById("score");
 const timerText = document.getElementById("timer");
@@ -79,47 +97,51 @@ const messageText = document.getElementById("message");
 const cat = document.getElementById("cat");
 const butterfly = document.getElementById("butterfly");
 
-// 猫をなでる
+
 cat.addEventListener("click", function(){
 
     if(gameOver) return;
 
-    score += 1;
+    score++;
 
     scoreText.textContent = "得点：" + score;
 
-  cat.textContent = "😸";
+    cat.textContent = "😸";
+    messageText.textContent = "にゃ～♪";
 
-setTimeout(function(){
+    setTimeout(function(){
 
-    cat.textContent = "🐱";
-    messageText.textContent = "";
-
-},1000);
-
-    setTimeout(()=>{
+        cat.textContent = "🐱";
         messageText.textContent = "";
+
     },1000);
 
 });
 
-// ゲーム終了
+
 function endGame(){
 
     gameOver = true;
 
-    alert("ゲーム終了！\n得点：" + score);
+    butterfly.style.display = "none";
+
+    alert(
+        "ゲーム終了！\n\n得点：" +
+        score +
+        "点"
+    );
 
 }
 
-// タイマー
+
 setInterval(function(){
 
     if(gameOver) return;
 
     timeLeft--;
 
-    timerText.textContent = "残り：" + timeLeft + "秒";
+    timerText.textContent =
+        "残り：" + timeLeft + "秒";
 
     if(timeLeft <= 0){
 
@@ -129,10 +151,12 @@ setInterval(function(){
 
 },1000);
 
-// ちょうちょ出現
+
 function spawnButterfly(){
 
     if(gameOver) return;
+
+    butterflyCount++;
 
     butterfly.style.display = "block";
     butterfly.style.left = "-100px";
@@ -145,29 +169,52 @@ function spawnButterfly(){
 
         position += 8;
 
-        butterfly.style.left = position + "px";
+        if(butterflyCount === 3){
+
+            butterfly.style.left =
+                position + "px";
+
+            butterfly.style.top =
+                (100 +
+                Math.sin(position / 30) * 100)
+                + "px";
+
+        }else{
+
+            butterfly.style.left =
+                position + "px";
+
+            butterfly.style.top =
+                "100px";
+
+        }
 
         if(position > window.innerWidth){
 
             clearInterval(move);
-            butterfly.style.display = "none";
+
+            butterfly.style.display =
+                "none";
 
         }
 
     },50);
 
-    // 5秒で消える
+
     setTimeout(function(){
 
-        butterfly.style.display = "none";
+        butterfly.style.display =
+            "none";
+
         clearInterval(move);
 
     },5000);
 
+
     butterfly.onclick = function(){
 
         const elapsed =
-        (Date.now() - startTime) / 1000;
+            (Date.now() - startTime) / 1000;
 
         if(elapsed <= 5){
 
@@ -180,12 +227,12 @@ function spawnButterfly(){
         }
 
         scoreText.textContent =
-        "得点：" + score;
+            "得点：" + score;
 
         cat.textContent = "🐈";
 
         messageText.textContent =
-        "ジャンプ！";
+            "ジャンプ！";
 
         setTimeout(function(){
 
@@ -195,7 +242,8 @@ function spawnButterfly(){
 
         },1000);
 
-        butterfly.style.display = "none";
+        butterfly.style.display =
+            "none";
 
         clearInterval(move);
 
@@ -203,7 +251,7 @@ function spawnButterfly(){
 
 }
 
-// 10秒ごと
+
 setInterval(function(){
 
     if(!gameOver){
@@ -217,4 +265,5 @@ setInterval(function(){
 </script>
 
 </body>
+
 </html>
