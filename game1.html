@@ -41,7 +41,7 @@ h1{
 
 #butterfly{
     position:absolute;
-    font-size:60px;
+    font-size:100px;
     top:100px;
     left:-100px;
     display:none;
@@ -88,7 +88,14 @@ cat.addEventListener("click", function(){
 
     scoreText.textContent = "得点：" + score;
 
-    messageText.textContent = "😸 にゃ～♪";
+  cat.textContent = "😸";
+
+setTimeout(function(){
+
+    cat.textContent = "🐱";
+    messageText.textContent = "";
+
+},1000);
 
     setTimeout(()=>{
         messageText.textContent = "";
@@ -175,10 +182,10 @@ function spawnButterfly(){
         scoreText.textContent =
         "得点：" + score;
 
-        cat.textContent = "🐱⬆";
+        cat.textContent = "🐈";
 
         messageText.textContent =
-        "ジャンプしてキャッチ！";
+        "ジャンプ！";
 
         setTimeout(function(){
 
